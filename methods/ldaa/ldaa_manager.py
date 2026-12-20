@@ -869,16 +869,16 @@ class ALManager:
                 if result_stage_1[idx] == "Exception":
                     known_result_dict[idx] = -1
                 elif len(self.extract_integers(result_stage_1[idx])) == 0 or "[None]" in result_stage_1[idx]:
-                        # existing_labels = set(selected_labeled_id_llm)
-                        # if self.train_semi_dataset[idx]['label_id_true'] not in existing_labels and self.train_semi_dataset[idx]['label_id_true'] not in new_label_results.values():
-                        #   new_label_results[idx] = self.train_semi_dataset[idx]['label_id_true']
-                        new_label_results[idx] = y_true[idx]
-                        new_k_input_text_to_nearest_centroid_label[self.train_semi_dataset[idx]['input_text']] =  y_true[idx]
-                        # else:
-                        #     k = 0
-                        #     while k in existing_labels and k < self.num_labels:
-                        #         k += 1
-                        #         new_label_results[idx] = k
+                        existing_labels = set(selected_labeled_id_llm)
+                        if self.train_semi_dataset[idx]['label_id_true'] not in existing_labels and self.train_semi_dataset[idx]['label_id_true'] not in new_label_results.values():
+                            new_label_results[idx] = self.train_semi_dataset[idx]['label_id_true']
+                            #new_label_results[idx] = y_true[idx]
+                            new_k_input_text_to_nearest_centroid_label[self.train_semi_dataset[idx]['input_text']] =  y_true[idx]
+                        else:
+                            k = 0
+                            while k in existing_labels and k < self.num_labels:
+                                k += 1
+                                new_label_results[idx] = k
                         print("label",new_label_results[idx])
                 else:
                     known_result_dict[idx] = self.extract_integers(result_stage_1[idx])[0] if len(self.extract_integers(result_stage_1[idx])) > 0 else -1
